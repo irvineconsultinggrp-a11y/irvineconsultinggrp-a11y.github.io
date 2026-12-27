@@ -195,13 +195,16 @@ export default function Team() {
           ))}
         </div>
 
-        {/* Member Grid — keyed on the tab so switching re-runs the cascade */}
+        {/* Member rows — keyed on the tab so switching re-runs the cascade */}
         <div className="container mx-auto max-w-6xl px-2 md:px-6">
           <Stagger
             key={activeTab}
             step={0.035}
             amount={0.02}
-            className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-14 justify-items-center items-start"
+            className="flex flex-wrap justify-center items-start gap-y-10 md:gap-y-14
+              [--columns:2] min-[448px]:[--columns:3] sm:[--columns:4] lg:[--columns:5]
+              [--gap:1rem] min-[360px]:[--gap:1.5rem] md:[--gap:2.5rem] gap-x-[var(--gap)]
+              [&>*]:min-w-0 [&>*]:basis-[calc((100%+var(--gap))/var(--columns)-var(--gap))]"
           >
             {members &&
               members.map((member) => (
