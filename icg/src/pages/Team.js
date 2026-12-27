@@ -19,14 +19,18 @@ function MemberCard({ id, name, role, image, linkedin }) {
       <div
         className="relative w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-44 lg:h-44 mb-3 rounded-full overflow-hidden bg-gray-200 shadow-md ring-0 ring-icgblue/15 transition-all duration-300 ease-out hover:scale-[1.07] hover:-translate-y-1.5 hover:shadow-xl hover:ring-4 hover:z-10 cursor-default"
       >
-        <img
+        {image ? <img
           src={image}
           alt={name}
           loading="eager"
           fetchPriority="low"
           decoding="async"
           className={`h-full w-full origin-center scale-[1.08] object-cover ${objectPositionClass}${brightenHeadshot ? " brightness-110 contrast-[1.02]" : ""}`}
-        />
+        /> : (
+          <span aria-hidden="true" className="grid h-full place-items-center bg-icgblue text-4xl font-bold text-white">
+            {name.split(" ").map(part => part[0]).join("")}
+          </span>
+        )}
       </div>
 
       <div className="text-center">
@@ -80,28 +84,11 @@ function TabButton({ label, isActive, onClick }) {
 
 const TABS = [
   { key: "all", label: "All Members" },
-  { key: "executives", label: "Executives" },
+  { key: "executives", label: "Executive Board" },
   { key: "directors", label: "Directors" },
-  { key: "projectManagers", label: "Project Managers" },
+  { key: "associates", label: "Members" },
   { key: "alumni", label: "Alumni" },
 ];
-
-/** Sort key for "All Members": President → VPs → Directors → others; stable by source order. */
-function memberDisplayTier(member) {
-  if (member.role === "President") return 0;
-  if (member.role === "Vice President") return 1;
-  if (member.categories.includes("directors")) return 2;
-  return 3;
-}
-
-function sortMembersForAllView(members) {
-  const indexById = new Map(members.map((m, i) => [m.id, i]));
-  return [...members].sort(
-    (a, b) =>
-      memberDisplayTier(a) - memberDisplayTier(b) ||
-      indexById.get(a.id) - indexById.get(b.id)
-  );
-}
 
 export default function Team() {
   const [activeTab, setActiveTab] = useState("all");
@@ -114,14 +101,14 @@ export default function Team() {
             !m.categories.includes("advisors") &&
             !m.categories.includes("alumni")
         );
-        return sortMembersForAllView(list);
+        return list;
       }
       case "executives":
         return getMembersByCategory("executives");
       case "directors":
         return getMembersByCategory("directors");
-      case "projectManagers":
-        return getMembersByCategory("projectManagers");
+      case "associates":
+        return getMembersByCategory("associates");
       case "alumni":
         return getMembersByCategory("alumni");
       default:

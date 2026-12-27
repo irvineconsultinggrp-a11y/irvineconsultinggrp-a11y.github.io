@@ -1,3 +1,4 @@
+import CoffeeChats from "../components/CoffeeChats";
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import DevelopmentCarousel from "../components/DevelopmentCarousel";
@@ -7,25 +8,25 @@ import { DUR, EASE, maskUp, stagger } from "../lib/motion";
 import { headshotV2 } from "../data/teamMembers";
 
 const APPLY_URL = "https://apply.irvineconsultinggroup.com";
-const COFFEE_CHAT_URL = "https://apply.irvineconsultinggroup.com/applicant/dashboard/coffee-chats";
+
 
 const testimonials = [
   {
     name: "Khang Nguyen",
-    role: "President",
+    role: "Former President",
     quote:
       "Leading ICG has meant building a team that delivers for clients and pushes each other to think sharper every day. The ownership is real, the pace is fast, and the people around you will make you better. If you want responsibility and growth, this is a special place to be.",
     image: headshotV2("Khang Nguyen.png"),
   },
   {
     name: "Trinity Nguyen",
-    role: "Director of Corp Relations",
+    role: "Director of Corporate Relations",
     quote: "Joining Irvine Consulting Group has been one of the most valuable experiences of my college career. I've grown so much in terms of problem-solving, communication, and leadership, all while being surrounded by an ambitious and supportive team. ICG truly feels like a launchpad.",
     image: headshotV2("Trinity Nguyen.png"),
   },
   {
     name: "Eric Zheng",
-    role: "Consultant",
+    role: "Director of Technology",
     quote: "Being part of ICG has really changed the way I view life as a whole. Being surrounded by people who know what they're doing gives you the push forward into your career. It's about surrounding yourself with capable people who drive you to be better every single day.",
     image: headshotV2("Eric Zheng.png"),
   },
@@ -37,12 +38,6 @@ const timelineData = [
     heading: "Applications Open",
     content: "Apply to join ICG and take the first step toward a hands-on consulting experience. Stay connected on LinkedIn, Instagram, and our website for updates.",
     button: { label: "Apply Now", href: APPLY_URL, disabled: false },
-  },
-  {
-    date: "Sep 24 - Sep 30, 2026",
-    heading: "Coffee Chats",
-    content: "Schedule a 1-on-1 conversation with an ICG member to learn more about the organization and ask any questions you have. You must create an account on the ATS before scheduling.",
-    button: { label: "Schedule Now", href: COFFEE_CHAT_URL, disabled: false },
   },
   {
     date: "Sep 25, 2026",
@@ -218,6 +213,7 @@ function Students() {
           </div>
         </div>
 
+        <CoffeeChats />
         {/* ===== RECRUITMENT TIMELINE ===== */}
         <ScrollReveal>
         <div className="py-24 px-2 md:px-6">
@@ -227,7 +223,7 @@ function Students() {
               preset="mask"
               className="text-5xl md:text-7xl font-extrabold text-icgblue mb-14 md:mb-16 text-center"
             >
-              Recruitment Timeline
+              Fall 2026 Recruitment Timeline
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-28 gap-y-0">
