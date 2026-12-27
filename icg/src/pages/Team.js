@@ -201,7 +201,7 @@ export default function Team() {
             key={activeTab}
             step={0.035}
             amount={0.02}
-            className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-14 place-items-center"
+            className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-14 justify-items-center items-start"
           >
             {members &&
               members.map((member) => (

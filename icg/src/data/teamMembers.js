@@ -39,7 +39,7 @@ export const teamMembers = [
     role: "Director of Finance",
     categories: ["directors"],
     committees: ["Finance"],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-ashish.webp"),
   },
   {
     id: "brian",
@@ -57,7 +57,7 @@ export const teamMembers = [
     role: "Director of ProDev",
     categories: ["directors"],
     committees: ["ProDev"],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-diya.webp"),
   },
   {
     id: "eric",
@@ -75,7 +75,7 @@ export const teamMembers = [
     role: "Director of Socials",
     categories: ["directors"],
     committees: ["Socials"],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-jake.webp"),
   },
   {
     id: "krish",
@@ -93,7 +93,7 @@ export const teamMembers = [
     role: "Co-Director of Marketing",
     categories: ["directors"],
     committees: ["Marketing"],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-somya.webp"),
   },
   {
     id: "sonia",
@@ -141,7 +141,7 @@ export const teamMembers = [
     role: "Member",
     categories: ["associates"],
     committees: [],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-anshul.webp"),
   },
   {
     id: "ethan",
@@ -169,7 +169,7 @@ export const teamMembers = [
     role: "Member",
     categories: ["associates"],
     committees: [],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-joenel.webp"),
   },
   {
     id: "lucia",
@@ -187,7 +187,7 @@ export const teamMembers = [
     role: "Member",
     categories: ["associates"],
     committees: [],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-maxwell.webp"),
   },
   {
     id: "rohan",
@@ -215,7 +215,7 @@ export const teamMembers = [
     role: "Member",
     categories: ["associates"],
     committees: [],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-siri.webp"),
   },
   {
     id: "thierry",
@@ -223,7 +223,7 @@ export const teamMembers = [
     role: "Member",
     categories: ["associates"],
     committees: [],
-    headshotSrc: null,
+    headshotSrc: headshotV2("winter-2027-thierry.webp"),
   },
   {
     id: "zach",
