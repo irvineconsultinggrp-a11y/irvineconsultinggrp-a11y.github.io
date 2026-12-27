@@ -40,6 +40,7 @@ export const teamMembers = [
     categories: ["directors"],
     committees: ["Finance"],
     headshotSrc: headshotV2("winter-2027-ashish.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/ashish-jagannath/",
   },
   {
     id: "brian",
@@ -58,6 +59,7 @@ export const teamMembers = [
     categories: ["directors"],
     committees: ["ProDev"],
     headshotSrc: headshotV2("winter-2027-diya.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/diya-varrier/",
   },
   {
     id: "eric",
@@ -76,6 +78,7 @@ export const teamMembers = [
     categories: ["directors"],
     committees: ["Socials"],
     headshotSrc: headshotV2("winter-2027-jake.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/jacob-w-neely/",
   },
   {
     id: "krish",
@@ -94,6 +97,7 @@ export const teamMembers = [
     categories: ["directors"],
     committees: ["Marketing"],
     headshotSrc: headshotV2("winter-2027-somya.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/somyatalwar/",
   },
   {
     id: "sonia",
@@ -142,6 +146,7 @@ export const teamMembers = [
     categories: ["associates"],
     committees: [],
     headshotSrc: headshotV2("winter-2027-anshul.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/sinhaanshul1/",
   },
   {
     id: "ethan",
@@ -170,6 +175,7 @@ export const teamMembers = [
     categories: ["associates"],
     committees: [],
     headshotSrc: headshotV2("winter-2027-joenel.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/joenel-lexiss-tenepere-9a643327a/",
   },
   {
     id: "lucia",
@@ -188,6 +194,7 @@ export const teamMembers = [
     categories: ["associates"],
     committees: [],
     headshotSrc: headshotV2("winter-2027-maxwell.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/maxwellkhuang/",
   },
   {
     id: "rohan",
@@ -216,6 +223,7 @@ export const teamMembers = [
     categories: ["associates"],
     committees: [],
     headshotSrc: headshotV2("winter-2027-siri.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/sirivennela-kalidindi/",
   },
   {
     id: "thierry",
@@ -224,6 +232,7 @@ export const teamMembers = [
     categories: ["associates"],
     committees: [],
     headshotSrc: headshotV2("winter-2027-thierry.webp"),
+    linkedinUrl: "https://www.linkedin.com/in/thierry-wijaya/",
   },
   {
     id: "zach",
