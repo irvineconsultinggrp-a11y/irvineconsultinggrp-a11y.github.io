@@ -15,13 +15,16 @@ test("bookings appear and expire in an open tab on Pacific time", () => {
   const root = createRoot(el);
   try {
     act(() => root.render(<CoffeeChats />));
-    expect(el.textContent).toBe("");
+    expect(el.querySelectorAll("a")).toHaveLength(0);
+    expect(el.querySelectorAll("span")).toHaveLength(5);
     act(() => jest.advanceTimersByTime(1000));
+    expect(el.querySelectorAll("a")).toHaveLength(0);
+    act(() => root.render(<CoffeeChats enabled />));
     expect(el.querySelectorAll('a[href^="https://calendly.com/"]')).toHaveLength(5);
     act(() => jest.advanceTimersByTime(9 * 86400000 - 1));
     expect(el.querySelectorAll("a")).toHaveLength(5);
     act(() => jest.advanceTimersByTime(1));
-    expect(el.textContent).toBe("");
+    expect(el.querySelectorAll("a")).toHaveLength(0);
   } finally {
     act(() => root.unmount());
     jest.useRealTimers();

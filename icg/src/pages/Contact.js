@@ -115,21 +115,21 @@ const clients = [
 // Scattered "Our Clients" logo wall — staggered 5-column layout.
 // left/top are the logo's CENTER as a % of the container (it is translated -50%,-50%).
 const clientLogoLayout = [
-  { src: "lokahi-therapeutics.webp", alt: "Lokahi Therapeutics", left: "10%", top: "14%" },
+  { src: "chipotle.svg", alt: "Chipotle", left: "10%", top: "14%" },
   { src: "mastercard.webp", alt: "Mastercard", left: "10%", top: "45%" },
   { src: "del-taco.webp", alt: "Del Taco", left: "10%", top: "78%" },
   { src: "aura.webp", alt: "Aura", left: "30%", top: "27%" },
   { src: "kura-sushi.webp", alt: "Kura Sushi", left: "30%", top: "59%" },
   { src: "7leaves.webp", alt: "7 Leaves Cafe", left: "30%", top: "85%" },
-  { src: "artificial-by-design.webp", alt: "Artificial By Design", left: "50%", top: "14%" },
+  { src: "microsoft.svg", alt: "Microsoft", left: "50%", top: "14%" },
   { src: "john-wayne-airport.webp", alt: "John Wayne Airport", left: "50%", top: "45%", big: true },
   { src: "knowt.webp", alt: "Knowt", left: "50%", top: "78%" },
   { src: "sandisk.webp", alt: "SanDisk", left: "70%", top: "27%", size: "h-24 w-24 md:h-[252px] md:w-[252px]" },
   { src: "bereal.webp", alt: "BeReal", left: "70%", top: "59%" },
   { src: "operation-freedom-paws.webp", alt: "Operation Freedom Paws", left: "70%", top: "85%" },
   { src: "riot-games.webp", alt: "Riot Games", left: "90%", top: "14%" },
-  { src: "ditto.webp", alt: "Ditto", left: "90%", top: "45%", dark: true },
-  { src: "adgreetz.webp", alt: "AdGreetz", left: "88%", top: "78%", size: "h-28 w-28 md:h-[286px] md:w-[286px]" },
+  { src: "morgan-stanley.svg", alt: "Morgan Stanley", left: "90%", top: "45%" },
+  { src: "salesforce.svg", alt: "Salesforce", left: "88%", top: "78%" },
 ];
 
 function ClientCarouselCard({
@@ -579,8 +579,8 @@ export default function Contact() {
               <div className="flex items-center space-x-4 md:space-x-6">
                 <div className="w-20 h-20 md:w-28 md:h-28 shrink-0 rounded-full overflow-hidden border">
                   <img
-                    src={headshotV2("Khang Nguyen.png")}
-                    alt="Khang Nguyen"
+                    src={headshotV2("Aaron Johnson.png")}
+                    alt="Aaron Johnson"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full origin-center scale-[1.08] object-cover object-center"
@@ -588,16 +588,16 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-lg md:text-xl font-bold text-icgblue">
-                    Khang Nguyen
+                    Aaron Johnson
                   </h3>
                   <a
-                    href="mailto:khantn11@uci.edu"
+                    href="mailto:aaronjj3@uci.edu"
                     className="flex items-center gap-2 mt-1 text-sm text-gray-600 hover:text-icgblue transition-colors"
                   >
                     <Mail className="w-4 h-4" /> Email
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/khangtoannguyen/"
+                    href="https://www.linkedin.com/in/aaronjohnsonbusiness/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 mt-1 text-sm text-gray-600 hover:text-icgblue transition-colors"
@@ -610,8 +610,8 @@ export default function Contact() {
               <div className="flex items-center space-x-4 md:space-x-6">
                 <div className="w-20 h-20 md:w-28 md:h-28 shrink-0 rounded-full overflow-hidden border">
                   <img
-                    src={headshotV2("Michelle Choy.png")}
-                    alt="Michelle Choy"
+                    src={headshotV2("Megan Sinaga.png")}
+                    alt="Megan Sinaga"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full origin-center scale-[1.08] object-cover object-center"
@@ -619,16 +619,16 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-lg md:text-xl font-bold text-icgblue">
-                    Michelle Choy
+                    Megan Sinaga
                   </h3>
                   <a
-                    href="mailto:choyma@uci.edu"
+                    href="mailto:msinaga@uci.edu"
                     className="flex items-center gap-2 mt-1 text-sm text-gray-600 hover:text-icgblue transition-colors"
                   >
                     <Mail className="w-4 h-4" /> Email
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/michelle-choy0/"
+                    href="https://www.linkedin.com/in/megan-sinaga-827b19272/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 mt-1 text-sm text-gray-600 hover:text-icgblue transition-colors"

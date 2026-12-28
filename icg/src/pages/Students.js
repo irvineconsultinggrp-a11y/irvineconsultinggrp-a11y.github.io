@@ -34,66 +34,34 @@ const testimonials = [
 
 const timelineData = [
   {
-    date: "Sep 22, 2026",
+    date: "Dec 28, 2026",
     heading: "Applications Open",
-    content: "Apply to join ICG and take the first step toward a hands-on consulting experience. Stay connected on LinkedIn, Instagram, and our website for updates.",
-    button: { label: "Apply Now", href: APPLY_URL, disabled: false },
+    content: "Apply to join ICG for Winter 2027.",
+    button: { label: "Apply Now", href: APPLY_URL },
   },
   {
-    date: "Sep 25, 2026",
-    time: "11:00 AM",
-    heading: "ICG x ITG Social",
-    content: "Join us for a social event to meet the ICG and Irvine Investment & Trading Group (ITG) teams, network with peers, and learn more about our organizations.",
-    button: { label: "RSVP", href: APPLY_URL, disabled: true },
+    date: "Dec 29, 2026 – Jan 6, 2027",
+    heading: "Coffee Chats",
+    content: "Meet an ICG member one-on-one. Booking closes at the end of January 6 PT.",
   },
   {
-    date: "Sep 27, 2026",
-    time: "3:00 PM",
-    heading: "Cha For Tea Social",
-    content: "Connect with the ICG team at our Cha For Tea social event. Great opportunity to ask questions and get to know us in a casual setting.",
-    button: { label: "RSVP", href: APPLY_URL, disabled: true },
-  },
-  {
-    date: "Sep 28, 2026",
-    time: "6:00 PM",
+    date: "Jan 5, 2027", time: "7:00 PM PT",
     heading: "Info Session #1",
-    content: "Meet the ICG team, learn more about ICG, and gain insights on the recruitment process.",
-    button: { label: "RSVP", href: APPLY_URL, disabled: true },
+    content: "SB1 1128 · Meet the ICG team, learn about ICG and our recruitment process, and hear from our member panel.",
   },
   {
-    date: "Sep 30, 2026",
-    time: "5:00 PM",
+    date: "Jan 6, 2027", time: "7:00 PM PT",
     heading: "Info Session #2",
-    content: "Join our interactive case and panel session on careers and internships in different industries.",
-    button: { label: "RSVP", href: APPLY_URL, disabled: true },
+    content: "SB1 1200 Auditorium · MBB Speaker Panel with incoming McKinsey, Bain, and BCG consultants.",
   },
   {
-    date: "Sep 30, 2026",
-    time: "11:59 PM",
+    date: "Jan 6, 2027", time: "11:59 PM PT",
     heading: "Application Deadline",
-    content: "Applications must be submitted by 11:59 PM on September 30th!",
+    content: "Submit your application by 11:59 PM Pacific time.",
   },
-  {
-    date: "Oct 3, 2026",
-    time: "6:00 PM",
-    heading: "Round 1 Interview",
-    content: "Invite only. First round interviews will be held on October 3rd.",
-    inviteOnly: true,
-  },
-  {
-    date: "Oct 4, 2026",
-    time: "6:00 PM",
-    heading: "Round 2 Interview",
-    content: "Invite only. Second round interviews will be held on October 4th.",
-    inviteOnly: true,
-  },
-  {
-    date: "Oct 4, 2026",
-    time: "6:00 PM",
-    heading: "Round 3 Interview",
-    content: "Invite only. Third round interviews will be held on October 4th.",
-    inviteOnly: true,
-  },
+  { date: "Jan 9, 2027", heading: "Round 1 Interviews", inviteOnly: true },
+  { date: "Jan 10, 2027", heading: "Round 2 Interviews", inviteOnly: true },
+  { date: "Jan 10, 2027", heading: "Round 3 Social", inviteOnly: true },
 ];
 
 function Students() {
@@ -223,7 +191,7 @@ function Students() {
               preset="mask"
               className="text-5xl md:text-7xl font-extrabold text-icgblue mb-14 md:mb-16 text-center"
             >
-              Fall 2026 Recruitment Timeline
+              Winter 2027 Recruitment Timeline
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-28 gap-y-0">
@@ -274,7 +242,7 @@ function Students() {
                                     {item.date}
                                   </p>
                                 </div>
-                                {item.time && (
+                                {(item.time || item.inviteOnly) && (
                                   <span className="shrink-0 bg-gradient-to-r from-icgblue to-[#0a2e42] text-white text-sm font-bold px-4 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200">
                                     {item.inviteOnly ? "Invite Only" : item.time}
                                   </span>

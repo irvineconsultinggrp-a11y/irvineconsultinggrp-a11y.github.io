@@ -6,17 +6,17 @@ import { DUR, EASE, fadeUp, maskUp, stagger } from '../lib/motion';
 const clientLogos = [
   { src: '/clientlogo/bereal-v2.png', alt: 'BeReal' },
   { src: '/clientlogo/sandisk-v2.png', alt: 'SanDisk' },
-  { src: '/clientlogo/artificial-by-design-v2.png', alt: 'Artificial By Design' },
+  { src: '/clientlogo/microsoft.svg', alt: 'Microsoft', color: true },
   { src: '/clientlogo/aura-v2.png', alt: 'Aura' },
-  { src: '/clientlogo/adgreetz-v2.png', alt: 'AdGreetz' },
+  { src: '/clientlogo/salesforce.svg', alt: 'Salesforce', color: true },
   { src: '/clientlogo/kura-sushi-v2.png', alt: 'Kura Sushi', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px]' },
   { src: '/clientlogo/knowt-v2.png', alt: 'Knowt' },
   { src: '/clientlogo/toughcutie-v2.png', alt: 'ToughCutie' },
   { src: '/clientlogo/datedrop-v2.png', alt: 'DateDrop', size: 'w-[176px] md:w-[275px] h-auto max-h-[88px] md:max-h-[132px]' },
   { src: '/clientlogo/7leaves-v2.png', alt: '7 Leaves', size: 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' },
-  { src: '/clientlogo/lokahi-therapeutics-v2.png', alt: 'Lokahi Therapeutics' },
+  { src: '/clientlogo/chipotle.svg', alt: 'Chipotle', color: true },
   { src: '/clientlogo/riot-games-v2.png', alt: 'Riot Games' },
-  { src: '/clientlogo/ditto-v2.png', alt: 'Ditto', size: 'w-[128px] md:w-[200px] h-auto max-h-[64px] md:max-h-[96px]' },
+  { src: '/clientlogo/morgan-stanley.svg', alt: 'Morgan Stanley', color: true },
   { src: '/clientlogo/john-wayne-airport-v2.png', alt: 'John Wayne Airport', size: 'w-[80px] md:w-[125px] h-auto max-h-[40px] md:max-h-[60px]' },
   { src: '/clientlogo/operation-freedom-paws-v2.png', alt: 'Operation Freedom Paws', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px] ml-3 md:ml-5' },
   { src: '/clientlogo/make-a-wish-v2.png', alt: 'Make-A-Wish', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px] -ml-4 md:-ml-8' },
@@ -128,7 +128,7 @@ function Home() {
                     alt={logo.alt}
                     loading={i < clientLogos.length ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain brightness-0 invert opacity-70 shrink-0 marquee-logo`}
+                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain ${logo.color ? "bg-white p-3 rounded-lg h-20 md:h-28" : "brightness-0 invert opacity-70"} shrink-0 marquee-logo`}
                   />
                 ))}
               </div>

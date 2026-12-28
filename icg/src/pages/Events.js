@@ -8,23 +8,32 @@ import { EASE } from "../lib/motion";
 const upcomingEvents = [
   {
     id: 0,
-    title: "Speaker Panel",
+    title: "Winter 2027 Speaker Panel",
     description:
       "Join us for a panel discussing careers in consulting, industry insights, and advice from professionals in the field.",
-    date: "Coming Soon",
-    image: "/icg-logo.webp",
-  },
-  {
-    id: 1,
-    title: "Case Competition Fall 2026",
-    description:
-      "ICG's upcoming case competition to tackle a real-world business challenge, present your ideas to industry professionals, and compete alongside fellow students.",
     date: "Coming Soon",
     image: "/icg-logo.webp",
   },
 ];
 
 const pastEvents = [
+  {
+    id: "fall-panel",
+    title: "Speaker Panel",
+    date: "Fall 2026",
+    description: "Panelists shared their paths into consulting and answered students’ questions about careers in the industry.",
+    image: "/events/fall-2026/panel.png",
+  },
+  {
+    id: "fall-case",
+    title: "Case Competition",
+    date: "Fall 2026",
+    description: "Student teams tackled a real-world business challenge and presented their recommendations.",
+    images: [
+      "/events/fall-2026/Cover_photo_1st.png",
+      ...[2, 3, 4, 5, 6].map(n => `/events/fall-2026/Photo_${n}.jpg`),
+    ],
+  },
   {
     id: 0,
     title: "EY-Parthenon Case Competition | ICG x AKPsi",
@@ -141,7 +150,7 @@ export default function Events() {
               <Stagger
                 step={0.09}
                 amount={0.05}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="max-w-sm mx-auto"
               >
                 {upcomingEvents.map((event, i) => (
                   <EventCard key={event.id} event={event} index={i} />
@@ -180,18 +189,13 @@ export default function Events() {
               />
             </div>
             <div className="max-w-6xl mx-auto">
-              <Stagger className="flex justify-center mb-12">
-                <div className="w-full max-w-sm">
-                  <EventCard key={pastEvents[0].id} event={pastEvents[0]} index={0} />
-                </div>
-              </Stagger>
               <Stagger
                 step={0.09}
                 amount={0.05}
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
-                {pastEvents.slice(1).map((event, i) => (
-                  <EventCard key={event.id} event={event} index={i + 1} />
+                {pastEvents.map((event, i) => (
+                  <EventCard key={event.id} event={event} index={i} />
                 ))}
               </Stagger>
             </div>
@@ -232,7 +236,7 @@ function EventCard({ event, index, showRsvp = false }) {
           alt={event.title}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover"
+          className={event.date === "Fall 2026" ? "w-full h-full object-contain" : "w-full h-full object-cover"}
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, ease: EASE }}
