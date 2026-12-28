@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { GrLinkedin } from "react-icons/gr";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Reveal, Stagger, StaggerItem } from "../components/Motion";
+import { Stagger, StaggerItem } from "../components/Motion";
 import { maskUp, stagger } from "../lib/motion";
 import {
   getAllMembers,
@@ -87,37 +87,18 @@ const TABS = [
   { key: "executives", label: "Executive Board" },
   { key: "directors", label: "Directors" },
   { key: "associates", label: "Members" },
+  { key: "advisors", label: "Advisors" },
   { key: "alumni", label: "Alumni" },
 ];
 
 export default function Team() {
   const [activeTab, setActiveTab] = useState("all");
 
-  const getDisplayMembers = () => {
-    switch (activeTab) {
-      case "all": {
-        const list = getAllMembers().filter(
-          (m) =>
-            !m.categories.includes("advisors") &&
-            !m.categories.includes("alumni")
-        );
-        return list;
-      }
-      case "executives":
-        return getMembersByCategory("executives");
-      case "directors":
-        return getMembersByCategory("directors");
-      case "associates":
-        return getMembersByCategory("associates");
-      case "alumni":
-        return getMembersByCategory("alumni");
-      default:
-        return getAllMembers();
-    }
-  };
-
-  const advisors = getMembersByCategory("advisors");
-  const members = getDisplayMembers();
+  const members = activeTab === "all"
+    ? getAllMembers().filter(
+        (member) => !member.categories.some(key => key === "advisors" || key === "alumni")
+      )
+    : getMembersByCategory(activeTab);
 
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -219,33 +200,6 @@ export default function Team() {
               ))}
           </Stagger>
         </div>
-
-        {/* Advisors */}
-        <div className="container mx-auto max-w-6xl px-2 md:px-6 pt-20">
-          <Reveal
-            as="h2"
-            preset="mask"
-            className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10"
-          >
-            Advisors
-          </Reveal>
-          <Stagger
-            step={0.08}
-            className="flex flex-wrap items-center justify-center gap-10"
-          >
-            {advisors.map((advisor) => (
-              <MemberCard
-                key={advisor.id}
-                id={advisor.id}
-                name={advisor.name}
-                role={advisor.role}
-                image={advisor.headshotSrc}
-                linkedin={advisor.linkedinUrl}
-              />
-            ))}
-          </Stagger>
-        </div>
-
       </div>
     </div>
   );
