@@ -55,7 +55,7 @@ const services = [
   },
 ];
 
-const clients = [
+const projectCards = [
   {
     src: "/clientlogo/bereal.webp",
     alt: "BeReal",
@@ -132,6 +132,39 @@ const clientLogoLayout = [
   { src: "salesforce.svg", alt: "Salesforce", left: "88%", top: "78%" },
 ];
 
+// Keep every logo on the Services wall in the slideshow, preserving project write-ups.
+const clientProfiles = {
+  "microsoft.svg": "Microsoft develops software, cloud services and devices, including Microsoft 365, Azure and Surface.",
+  "salesforce.svg": "Salesforce helps businesses manage customer relationships across sales, service and marketing.",
+  "morgan-stanley.svg": "Morgan Stanley provides investment banking, wealth management and investment management services.",
+  "chipotle.svg": "Chipotle Mexican Grill serves made-to-order burritos, bowls, tacos and salads.",
+  "mastercard.webp": "Mastercard connects consumers, businesses and financial institutions through its global payments network.",
+  "del-taco.webp": "Del Taco is a quick-service restaurant chain serving Mexican and American favorites.",
+  "john-wayne-airport.webp": "John Wayne Airport serves Orange County, California, with commercial flights and general aviation facilities.",
+  "operation-freedom-paws.webp": "Operation Freedom Paws helps people with disabilities train their own service dogs.",
+  "riot-games.webp": "Riot Games develops and publishes video games and organizes esports competitions.",
+  "make-a-wish.webp": "Make-A-Wish grants wishes for children with critical illnesses.",
+};
+
+const winterProjects = ["microsoft.svg", "salesforce.svg", "morgan-stanley.svg", "chipotle.svg"];
+const additionalCards = [
+  ...clientLogoLayout,
+  { src: "make-a-wish.webp", alt: "Make-A-Wish" },
+].filter(({ src }) => !projectCards.some(card => card.src === `/clientlogo/${src}`))
+  .map(({ src, alt }) => ({
+    src: `/clientlogo/${src}`,
+    alt,
+    winter: winterProjects.includes(src),
+    profile: clientProfiles[src],
+    logoClassName: src === "chipotle.svg" ? "w-36 md:w-44" : "w-48 md:w-64",
+  }));
+
+const clients = [
+  ...additionalCards.filter(card => card.winter),
+  ...projectCards,
+  ...additionalCards.filter(card => !card.winter),
+];
+
 function ClientCarouselCard({
   client,
   position,
@@ -193,7 +226,7 @@ function ClientCarouselCard({
         isCenter
           ? isFlipped
             ? `Show logo for ${client.alt}`
-            : `Show project details for ${client.alt}`
+            : `Show ${client.profile ? "profile" : "project details"} for ${client.alt}`
           : undefined
       }
     >
@@ -223,7 +256,7 @@ function ClientCarouselCard({
             alt={client.alt}
             loading="lazy"
             decoding="async"
-            className={`max-h-[252px] md:max-h-[308px] w-auto max-w-full object-contain ${client.logoClassName ?? ""}`}
+            className={`max-h-[252px] md:max-h-[308px] max-w-full object-contain ${client.logoClassName ?? "w-auto"}`}
           />
         </div>
 
@@ -236,11 +269,16 @@ function ClientCarouselCard({
             transform: "rotateY(180deg)",
           }}
         >
+          {client.winter && (
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-icgblue">
+              Winter 2027 Project
+            </p>
+          )}
           <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 w-full">
             {client.alt}
           </h3>
           <p className="text-sm md:text-base text-gray-600 leading-relaxed w-full max-w-sm">
-            {client.projectDescription}
+            {client.projectDescription ?? client.profile}
           </p>
         </div>
         </div>

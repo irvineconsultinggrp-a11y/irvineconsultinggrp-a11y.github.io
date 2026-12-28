@@ -6,7 +6,7 @@ import { DUR, EASE, fadeUp, maskUp, stagger } from '../lib/motion';
 const clientLogos = [
   { src: '/clientlogo/bereal-v2.png', alt: 'BeReal' },
   { src: '/clientlogo/sandisk-v2.png', alt: 'SanDisk' },
-  { src: '/clientlogo/microsoft.svg', alt: 'Microsoft', color: true },
+  { src: '/clientlogo/microsoft.svg', alt: 'Microsoft' },
   { src: '/clientlogo/aura-v2.png', alt: 'Aura' },
   { src: '/clientlogo/salesforce.svg', alt: 'Salesforce', color: true },
   { src: '/clientlogo/kura-sushi-v2.png', alt: 'Kura Sushi', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px]' },
@@ -16,7 +16,7 @@ const clientLogos = [
   { src: '/clientlogo/7leaves-v2.png', alt: '7 Leaves', size: 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' },
   { src: '/clientlogo/chipotle.svg', alt: 'Chipotle', color: true },
   { src: '/clientlogo/riot-games-v2.png', alt: 'Riot Games' },
-  { src: '/clientlogo/morgan-stanley.svg', alt: 'Morgan Stanley', color: true },
+  { src: '/clientlogo/morgan-stanley.svg', alt: 'Morgan Stanley' },
   { src: '/clientlogo/john-wayne-airport-v2.png', alt: 'John Wayne Airport', size: 'w-[80px] md:w-[125px] h-auto max-h-[40px] md:max-h-[60px]' },
   { src: '/clientlogo/operation-freedom-paws-v2.png', alt: 'Operation Freedom Paws', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px] ml-3 md:ml-5' },
   { src: '/clientlogo/make-a-wish-v2.png', alt: 'Make-A-Wish', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px] -ml-4 md:-ml-8' },
@@ -128,7 +128,7 @@ function Home() {
                     alt={logo.alt}
                     loading={i < clientLogos.length ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain ${logo.color ? "bg-white p-3 rounded-lg h-20 md:h-28" : "brightness-0 invert opacity-70"} shrink-0 marquee-logo`}
+                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain bg-transparent opacity-70 ${logo.color ? "p-2" : "brightness-0 invert"} shrink-0 marquee-logo`}
                   />
                 ))}
               </div>
