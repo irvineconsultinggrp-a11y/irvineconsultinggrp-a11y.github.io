@@ -8,13 +8,13 @@ const clientLogos = [
   { src: '/clientlogo/sandisk-v2.png', alt: 'SanDisk' },
   { src: '/clientlogo/microsoft.svg', alt: 'Microsoft' },
   { src: '/clientlogo/aura-v2.png', alt: 'Aura' },
-  { src: '/clientlogo/salesforce.svg', alt: 'Salesforce', color: true },
+  { src: '/clientlogo/salesforce.svg', alt: 'Salesforce', monochrome: true },
   { src: '/clientlogo/kura-sushi-v2.png', alt: 'Kura Sushi', size: 'w-[192px] md:w-[300px] h-auto max-h-[96px] md:max-h-[144px]' },
   { src: '/clientlogo/knowt-v2.png', alt: 'Knowt' },
   { src: '/clientlogo/toughcutie-v2.png', alt: 'ToughCutie' },
   { src: '/clientlogo/datedrop-v2.png', alt: 'DateDrop', size: 'w-[176px] md:w-[275px] h-auto max-h-[88px] md:max-h-[132px]' },
   { src: '/clientlogo/7leaves-v2.png', alt: '7 Leaves', size: 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' },
-  { src: '/clientlogo/chipotle.svg', alt: 'Chipotle', color: true },
+  { src: '/clientlogo/chipotle.svg', alt: 'Chipotle', monochrome: true },
   { src: '/clientlogo/riot-games-v2.png', alt: 'Riot Games' },
   { src: '/clientlogo/morgan-stanley.svg', alt: 'Morgan Stanley' },
   { src: '/clientlogo/john-wayne-airport-v2.png', alt: 'John Wayne Airport', size: 'w-[80px] md:w-[125px] h-auto max-h-[40px] md:max-h-[60px]' },
@@ -128,7 +128,7 @@ function Home() {
                     alt={logo.alt}
                     loading={i < clientLogos.length ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain bg-transparent opacity-70 ${logo.color ? "p-2" : "brightness-0 invert"} shrink-0 marquee-logo`}
+                    className={`${logo.size ? logo.size : logo.small ? 'w-[112px] md:w-[175px] h-auto max-h-[56px] md:max-h-[84px]' : 'w-[160px] md:w-[250px] h-auto max-h-[80px] md:max-h-[120px]'} object-contain bg-transparent opacity-70 ${logo.monochrome ? "p-2 monochrome-logo" : "brightness-0 invert"} shrink-0 marquee-logo`}
                   />
                 ))}
               </div>

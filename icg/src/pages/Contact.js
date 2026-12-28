@@ -115,7 +115,7 @@ const projectCards = [
 // Scattered "Our Clients" logo wall — staggered 5-column layout.
 // left/top are the logo's CENTER as a % of the container (it is translated -50%,-50%).
 const clientLogoLayout = [
-  { src: "chipotle.svg", alt: "Chipotle", left: "10%", top: "14%", size: "h-12 w-12 md:h-[126px] md:w-[126px]" },
+  { src: "chipotle.svg", monochrome: true, alt: "Chipotle", left: "10%", top: "14%", size: "h-12 w-12 md:h-[126px] md:w-[126px]" },
   { src: "mastercard.webp", alt: "Mastercard", left: "10%", top: "45%" },
   { src: "del-taco.webp", alt: "Del Taco", left: "10%", top: "78%" },
   { src: "aura.webp", alt: "Aura", left: "30%", top: "27%" },
@@ -129,7 +129,7 @@ const clientLogoLayout = [
   { src: "operation-freedom-paws.webp", alt: "Operation Freedom Paws", left: "70%", top: "85%" },
   { src: "riot-games.webp", alt: "Riot Games", left: "90%", top: "14%" },
   { src: "morgan-stanley.svg", alt: "Morgan Stanley", left: "90%", top: "45%" },
-  { src: "salesforce.svg", alt: "Salesforce", left: "88%", top: "78%" },
+  { src: "salesforce.svg", monochrome: true, alt: "Salesforce", left: "88%", top: "78%" },
 ];
 
 // Keep every logo on the Services wall in the slideshow, preserving project write-ups.
@@ -151,9 +151,10 @@ const additionalCards = [
   ...clientLogoLayout,
   { src: "make-a-wish.webp", alt: "Make-A-Wish" },
 ].filter(({ src }) => !projectCards.some(card => card.src === `/clientlogo/${src}`))
-  .map(({ src, alt }) => ({
+  .map(({ src, alt, monochrome }) => ({
     src: `/clientlogo/${src}`,
     alt,
+    monochrome,
     winter: winterProjects.includes(src),
     profile: clientProfiles[src],
     logoClassName: src === "chipotle.svg" ? "w-36 md:w-44" : "w-48 md:w-64",
@@ -256,7 +257,7 @@ function ClientCarouselCard({
             alt={client.alt}
             loading="lazy"
             decoding="async"
-            className={`max-h-[252px] md:max-h-[308px] max-w-full object-contain ${client.logoClassName ?? "w-auto"}`}
+            className={`max-h-[252px] md:max-h-[308px] max-w-full object-contain ${client.monochrome ? "monochrome-logo" : ""} ${client.logoClassName ?? "w-auto"}`}
           />
         </div>
 
@@ -471,8 +472,7 @@ export default function Contact() {
                   alt={logo.alt}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain"
-                  style={logo.dark ? { filter: "brightness(0)" } : undefined}
+                  className={`h-full w-full object-contain ${logo.monochrome ? "monochrome-logo" : ""}`}
                 />
               </div>
             ))}

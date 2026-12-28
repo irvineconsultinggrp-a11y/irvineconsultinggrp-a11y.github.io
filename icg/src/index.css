@@ -81,6 +81,15 @@ code {
   transform: translate(3px, -3px);
 }
 
+/* Preserve contrasting lettering inside the Chipotle and Salesforce marks. */
+.monochrome-logo {
+  filter: grayscale(1) brightness(.75) contrast(6) invert(var(--logo-invert, 0));
+}
+
+.marquee-logo.monochrome-logo {
+  --logo-invert: 1;
+}
+
 /* Hero marquee marks lift out of their dimmed state on hover. */
 .marquee-logo {
   transition:
