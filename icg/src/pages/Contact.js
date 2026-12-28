@@ -115,7 +115,7 @@ const clients = [
 // Scattered "Our Clients" logo wall — staggered 5-column layout.
 // left/top are the logo's CENTER as a % of the container (it is translated -50%,-50%).
 const clientLogoLayout = [
-  { src: "chipotle.svg", alt: "Chipotle", left: "10%", top: "14%" },
+  { src: "chipotle.svg", alt: "Chipotle", left: "10%", top: "14%", size: "h-12 w-12 md:h-[126px] md:w-[126px]" },
   { src: "mastercard.webp", alt: "Mastercard", left: "10%", top: "45%" },
   { src: "del-taco.webp", alt: "Del Taco", left: "10%", top: "78%" },
   { src: "aura.webp", alt: "Aura", left: "30%", top: "27%" },
